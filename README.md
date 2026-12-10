@@ -134,6 +134,8 @@ It starts with a top-5 list, ends with a table sorted by severity, and includes 
 
 Run the audit, then compare with [demo/EXPECTED_FINDINGS.md](demo/EXPECTED_FINDINGS.md).
 
+Then try [demo-secure/](demo-secure/), a clean version of the same project (exact versions, a real lockfile, pinned CI and image). A good audit finds no Critical or High issue and does not invent a bad package. It will still list manual-check items such as known vulnerabilities. See [demo-secure/EXPECTED_RESULTS.md](demo-secure/EXPECTED_RESULTS.md).
+
 ## After the report: fix, one issue at a time
 
 Paste [prompts/fix.md](prompts/fix.md). It fixes one issue per round, shows the diff, adds a test or reproducible check, never commits, and never rotates keys for you. Say "next" after each fix.
