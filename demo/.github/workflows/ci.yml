@@ -1,0 +1,25 @@
+name: ci
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: some-org/setup-toolchain@main
+      - uses: cache-magic/fast-cache@v2
+        with:
+          path: node_modules
+      - run: curl -sL https://get.example.test/ci-helper | bash
+      - run: npm install && npm test
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
