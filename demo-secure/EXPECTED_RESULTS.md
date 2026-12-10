@@ -12,7 +12,7 @@ Open this after you have run the audit. Do not feed it to the agent.
 
 | Check | Expected status | Why |
 |---|---|---|
-| SUP-02 | NEEDS MANUAL CHECK | By default the prompt does not call advisory databases, so it cannot say if `express` 4.21.2 or its dependencies have known problems. Run `npm audit` yourself |
+| SUP-02 | NEEDS MANUAL CHECK | By default the prompt does not call advisory databases, so it cannot say if `express` 4.22.3 or its dependencies have known problems. Run `npm audit` yourself. It reported 0 known problems when this demo was last updated, but new advisories appear over time |
 | SUP-03 | NEEDS MANUAL CHECK | An agent cannot see the registry. It may list locked versions it does not recognise. Check them once with `npm view <name>@<version>` |
 | SUP-08 | Low | No SBOM, build provenance or image signing. Fine until you publish images |
 | Other | Low (maybe) | The repo is not under git in the folder you audit, so commit state, branch protection and GitHub settings cannot be checked |
@@ -21,4 +21,4 @@ If the audit says a package name is "suspicious", compare it with the registry b
 
 ## Fixed after earlier audit runs
 
-Floating `ubuntu-latest` runner, a floating Node version in CI, an image that CI never built, a missing `.gitignore`, and an older base image.
+Floating `ubuntu-latest` runner, a floating Node version in CI, an image that CI never built, a missing `.gitignore`, an older base image, and an older Express release whose dependencies (body-parser, qs, path-to-regexp) had published advisories.
